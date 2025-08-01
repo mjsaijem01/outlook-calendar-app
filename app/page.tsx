@@ -12,8 +12,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { GraphClient, type CalendarEvent } from "@/lib/graph-client"
 import { Plus, LogOut, User } from "lucide-react"
 import { useToast } from "@/hooks/use-toast"
-import { checkIfScopesGranted } from "@/hooks/use-granted"
-import { loginRequest, msalInstance } from "@/lib/auth-config"
 
 export default function HomePage() {
   const { user, accessToken, logout } = useAuth()
@@ -34,7 +32,6 @@ export default function HomePage() {
 
     setLoading(true)
     try {
-      console.log("accessToken: ", accessToken);
       const response = await graphClient.getCalendarEvents()
       setEvents(response.value || [])
     } catch (error) {
@@ -127,20 +124,6 @@ export default function HomePage() {
     setEditingEvent(event)
     setShowForm(false)
   }
-
-  useEffect(() => {
-    checkIfScopesGranted().then((granted) => {
-      console.log("granted: ", granted)
-      // if (!granted) {
-      //   console.log("Redirecting to login to re-consent scopes...")
-      //   msalInstance.loginRedirect(loginRequest)
-      //   // msalInstance.loginRedirect({
-      //   //   ...loginRequest,
-      //   //   prompt: "consent",
-      //   // })
-      // }
-    })
-  }, [])
 
   return (
     <AuthGuard>

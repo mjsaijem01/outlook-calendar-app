@@ -25,8 +25,9 @@ export function useAuth() {
               ...loginRequest,
               account: accounts[0],
             })
-            const token = response.accessToken
-            const payload = JSON.parse(atob(token.split('.')[1]))
+            // const token = response.accessToken
+            // const payload = JSON.parse(atob(token.split('.')[1]))
+            // console.log("payload: ", payload)
             setAccessToken(response.accessToken)
           } catch (error) {
             console.error("Failed to acquire token silently:", error)
